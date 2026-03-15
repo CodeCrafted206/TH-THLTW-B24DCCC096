@@ -42,6 +42,12 @@
 		icon: 'OrderedListOutlined',
 		component: './TodoList',
 	},
+	{
+		path: '/quan-ly-san-pham',
+		name: 'QuanLySanPham',
+		component: './QuanLySanPham',
+		icon: 'AppstoreOutlined',
+	},
 
 	// DANH MUC HE THONG
 	// {
