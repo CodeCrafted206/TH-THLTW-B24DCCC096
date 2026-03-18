@@ -48,6 +48,18 @@
 		component: './QuanLySanPham',
 		icon: 'AppstoreOutlined',
 	},
+		{
+		path: '/quan-ly-san-pham-2',
+		name: 'Quản lý Sản phẩm 2',
+		icon: 'ShopOutlined',
+		component: './QuanLySanPham2',
+	},
+	{
+		path: '/quan-ly-lich-hen',
+		name: 'Quản lý Lịch hẹn',
+		icon: 'CalendarOutlined',
+		component: './QuanLyLichHen',
+	},
 
 	// DANH MUC HE THONG
 	// {

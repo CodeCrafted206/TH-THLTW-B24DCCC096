@@ -1,26 +1,15 @@
-# TODO - Quản Lý Sản Phẩm ✅ HOÀN THÀNH!
+# TODO: Hoàn thiện ứng dụng Quản lý Lịch hẹn
 
-## Hoàn Thành:
+## Tiến độ hiện tại
+✅ Module QuanLyLichHen đã implement đầy đủ CRUD NV/DV/LH/DG + check conflict + stats cơ bản (localStorage mock)
 
-- [x] Tạo kế hoạch chi tiết
-- [x] Tạo TODO.md
-- [x] 1. Tạo src/pages/QuanLySanPham/model.ts (mock data + logic)
-- [x] 2. Tạo src/pages/QuanLySanPham/components/ProductModal.tsx (form + validation)
-- [x] 3. Tạo src/pages/QuanLySanPham/index.tsx (table + search + xóa + modal)
+## Các bước còn lại
+- [x] Step 1: Tạo/updated TODO.md với plan đầy đủ
+- [✅] Step 2: Fix bug index.tsx (safeLichHen cho tất cả filter/reduce)
+- [✅] Step 3: Fix DatLichModal.tsx (price formatter syntax)
+- [✅] Step 4: Test fixes (run app, check no errors, stats work)
+- [ ] Step 5: Add charts to Stats tab (Recharts: appts/month, revenue/NV)
+- [ ] Step 6: Add table filters (date/status/NV in LichHenTable)
+- [ ] Step 7: Full test (book conflict, review, stats)
+- [ ] Step 8: attempt_completion với demo command
 
-## Test & Kết Quả:
-
-- [x] 4. Chạy `npm run dev` (UmiJS server)
-- [x] 5. Truy cập `http://localhost:8000/QuanLySanPham`
-
-**Chức Năng Đã Có (Bám Sát Đề Bài):**
-
-- ✅ Hiển thị Table: STT | Tên | Giá (VND) | SL | Xóa (Popconfirm)
-- ✅ Thêm: Modal form validation (tên\*, giá>0, SL nguyên>0) + message
-- ✅ Tìm kiếm realtime theo tên (không hoa thường)
-- ✅ Mock data 5 sản phẩm
-- ✅ Code đơn giản, chỉ file mới!
-
-**Lệnh Chạy:** `npm run dev` (hoặc `yarn dev`) → Mở browser `/QuanLySanPham`
-
-**Task Hoàn Thành 100%!**
