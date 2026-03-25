@@ -48,7 +48,7 @@
 		component: './QuanLySanPham',
 		icon: 'AppstoreOutlined',
 	},
-		{
+	{
 		path: '/quan-ly-san-pham-2',
 		name: 'Quản lý Sản phẩm 2',
 		icon: 'ShopOutlined',
@@ -59,6 +59,18 @@
 		name: 'Quản lý Lịch hẹn',
 		icon: 'CalendarOutlined',
 		component: './QuanLyLichHen',
+	},
+	{
+		path: '/van-bang-tot-nghiep',
+		name: 'Văn bằng tốt nghiệp',
+		icon: 'BookOutlined',
+		component: './VanBangTotNghiep',
+	},
+	{
+		path: '/th05/quan-ly-cau-lac-bo',
+		name: 'TH05 - Quản lý CLB',
+		icon: 'TeamOutlined',
+		component: './TH05',
 	},
 
 	// DANH MUC HE THONG
