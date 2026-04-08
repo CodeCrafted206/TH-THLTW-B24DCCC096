@@ -72,6 +72,12 @@
 		icon: 'TeamOutlined',
 		component: './TH05',
 	},
+	{
+		path: '/th06/lap-ke-hoach-du-lich',
+		name: 'TH06 - Lập kế hoạch du lịch',
+		icon: 'EnvironmentOutlined',
+		component: './TH06',
+	},
 
 	// DANH MUC HE THONG
 	// {
