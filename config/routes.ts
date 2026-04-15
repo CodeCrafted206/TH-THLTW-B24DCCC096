@@ -78,6 +78,12 @@
 		icon: 'EnvironmentOutlined',
 		component: './TH06',
 	},
+	{
+		path: '/ktgk/quan-ly-phong-hoc',
+		name: 'KTGK - Quản lý phòng học',
+		icon: 'BankOutlined',
+		component: './KTGK',
+	},
 
 	// DANH MUC HE THONG
 	// {
