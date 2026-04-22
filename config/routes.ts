@@ -45,7 +45,7 @@
 	{
 		path: '/quan-ly-san-pham',
 		name: 'QuanLySanPham',
-		component: './QuanLySanPham',
+		component: './BAI1',
 		icon: 'AppstoreOutlined',
 	},
 	{
@@ -83,6 +83,12 @@
 		name: 'KTGK - Quản lý phòng học',
 		icon: 'BankOutlined',
 		component: './KTGK',
+	},
+	{
+		path: '/th07/blog-ca-nhan',
+		name: 'TH07 - Blog cá nhân',
+		icon: 'ReadOutlined',
+		component: './TH07',
 	},
 
 	// DANH MUC HE THONG

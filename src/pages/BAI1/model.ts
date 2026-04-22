@@ -7,7 +7,7 @@ export interface Product {
 }
 
 export default {
-	namespace: 'QuanLySanPham',
+	namespace: 'QuanLySanPhamBackup',
 
 	state: {
 		products: [
@@ -28,7 +28,7 @@ export default {
 
 	effects: {
 		*addProduct({ payload }, { put, select }) {
-			const products = yield select(({ QuanLySanPham }) => QuanLySanPham.products);
+			const products = yield select(({ QuanLySanPhamBackup }) => QuanLySanPhamBackup.products);
 			const newProduct = {
 				id: Date.now(),
 				...payload,
@@ -42,7 +42,7 @@ export default {
 		},
 
 		*deleteProduct({ payload }, { put, select }) {
-			const products = yield select(({ QuanLySanPham }) => QuanLySanPham.products);
+			const products = yield select(({ QuanLySanPhamBackup }) => QuanLySanPhamBackup.products);
 			yield put({
 				type: 'save',
 				payload: {
