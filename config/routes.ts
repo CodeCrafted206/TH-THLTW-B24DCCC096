@@ -45,7 +45,7 @@
 	{
 		path: '/quan-ly-san-pham',
 		name: 'QuanLySanPham',
-		component: './BAI1',
+		component: './QuanLySanPham',
 		icon: 'AppstoreOutlined',
 	},
 	{
@@ -89,6 +89,12 @@
 		name: 'TH07 - Blog cá nhân',
 		icon: 'ReadOutlined',
 		component: './TH07',
+	},
+	{
+		path: '/th08/ung-dung-the-duc-suc-khoe',
+		name: 'TH08 - Theo dõi sức khỏe',
+		icon: 'HeartOutlined',
+		component: './TH08',
 	},
 
 	// DANH MUC HE THONG

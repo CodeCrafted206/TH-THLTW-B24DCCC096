@@ -1,0 +1,82 @@
+.th08-page {
+	.ant-statistic,
+	.ant-card,
+	.ant-table,
+	.ant-timeline,
+	.ant-list,
+	.ant-drawer,
+	.ant-modal-content {
+		border-radius: 12px;
+	}
+
+	.th08-stat-card {
+		height: 100%;
+	}
+
+	.th08-toolbar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-bottom: 16px;
+	}
+
+	.th08-toolbar .ant-input,
+	.th08-toolbar .ant-select,
+	.th08-toolbar .ant-picker {
+		min-width: 220px;
+	}
+
+	.th08-goal-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		gap: 16px;
+		margin-top: 16px;
+	}
+
+	.th08-exercise-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 16px;
+	}
+
+	.th08-card-row {
+		display: flex;
+		gap: 12px;
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: 12px;
+	}
+
+	.th08-muted-text {
+		color: rgba(0, 0, 0, 0.45);
+	}
+
+	.th08-inline-input {
+		width: 120px;
+	}
+
+	.th08-exercise-meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin-bottom: 12px;
+	}
+
+	.th08-card-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	@media (max-width: 992px) {
+		.th08-exercise-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 768px) {
+		.th08-exercise-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+}

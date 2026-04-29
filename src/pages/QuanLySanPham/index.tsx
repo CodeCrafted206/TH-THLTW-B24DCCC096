@@ -8,6 +8,20 @@ import type { ColumnsType } from 'antd/es/table';
 const { Title } = Typography;
 const { Search } = Input;
 
+const TEXT = {
+	productName: 'T\u00ean s\u1ea3n ph\u1ea9m',
+	price: 'Gi\u00e1',
+	quantity: 'S\u1ed1 l\u01b0\u1ee3ng',
+	action: 'Thao t\u00e1c',
+	deleteConfirm: 'X\u00f3a s\u1ea3n ph\u1ea9m n\u00e0y?',
+	delete: 'X\u00f3a',
+	cancel: 'H\u1ee7y',
+	deleteSuccess: 'X\u00f3a th\u00e0nh c\u00f4ng!',
+	title: 'Qu\u1ea3n l\u00fd s\u1ea3n ph\u1ea9m',
+	searchPlaceholder: 'T\u00ecm ki\u1ebfm theo t\u00ean s\u1ea3n ph\u1ea9m...',
+	addProduct: 'Th\u00eam s\u1ea3n ph\u1ea9m',
+};
+
 const QuanLySanPham: React.FC = () => {
 	const dispatch = useDispatch();
 	const quanLySanPham = useSelector((state: any) => state.QuanLySanPham);
@@ -41,7 +55,6 @@ const QuanLySanPham: React.FC = () => {
 		});
 	};
 
-	// Format giá VND
 	const formatVND = (price: number) => {
 		return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(price);
 	};
@@ -54,37 +67,37 @@ const QuanLySanPham: React.FC = () => {
 			render: (_: any, __: any, index: number) => index + 1,
 		},
 		{
-			title: 'Tên sản phẩm',
+			title: TEXT.productName,
 			dataIndex: 'name',
 			key: 'name',
 		},
 		{
-			title: 'Giá',
+			title: TEXT.price,
 			dataIndex: 'price',
 			key: 'price',
 			render: formatVND,
 		},
 		{
-			title: 'Số lượng',
+			title: TEXT.quantity,
 			dataIndex: 'quantity',
 			key: 'quantity',
 		},
 		{
-			title: 'Thao tác',
+			title: TEXT.action,
 			key: 'action',
 			width: 120,
 			render: (_: any, record: Product) => (
 				<Popconfirm
-					title='Xóa sản phẩm này?'
-					okText='Xóa'
-					cancelText='Hủy'
+					title={TEXT.deleteConfirm}
+					okText={TEXT.delete}
+					cancelText={TEXT.cancel}
 					onConfirm={() => {
 						deleteProduct(record.id);
-						message.success('Xóa thành công!');
+						message.success(TEXT.deleteSuccess);
 					}}
 				>
 					<Button danger size='small'>
-						Xóa
+						{TEXT.delete}
 					</Button>
 				</Popconfirm>
 			),
@@ -93,18 +106,18 @@ const QuanLySanPham: React.FC = () => {
 
 	return (
 		<div style={{ padding: 24, maxWidth: 1200, margin: '0 auto' }}>
-			<Title level={2}>Quản lý Sản phẩm</Title>
+			<Title level={2}>{TEXT.title}</Title>
 
 			<Space style={{ marginBottom: 16, width: '100%', justifyContent: 'space-between', flexWrap: 'wrap' }}>
 				<Search
-					placeholder='Tìm kiếm theo tên sản phẩm...'
+					placeholder={TEXT.searchPlaceholder}
 					allowClear
 					style={{ width: 300 }}
 					onSearch={setSearchText}
 					onChange={(e) => setSearchText(e.target.value)}
 				/>
 				<Button type='primary' onClick={() => setIsModalOpen(true)}>
-					Thêm sản phẩm
+					{TEXT.addProduct}
 				</Button>
 			</Space>
 
