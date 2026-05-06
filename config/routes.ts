@@ -67,6 +67,30 @@
 		component: './VanBangTotNghiep',
 	},
 	{
+		path: '/th01/b1',
+		name: 'TH01 - Bài 1',
+		icon: 'NumberOutlined',
+		component: './TH01/b1',
+	},
+	{
+		path: '/th01/b2',
+		name: 'TH01 - Bài 2',
+		icon: 'ProfileOutlined',
+		component: './TH01/b2',
+	},
+	{
+		path: '/th02/b1',
+		name: 'TH02 - Bài 1',
+		icon: 'TrophyOutlined',
+		component: './TH02/b1',
+	},
+	{
+		path: '/th02/b2',
+		name: 'TH02 - Bài 2',
+		icon: 'FileTextOutlined',
+		component: './TH02/b2',
+	},
+	{
 		path: '/th05/quan-ly-cau-lac-bo',
 		name: 'TH05 - Quản lý CLB',
 		icon: 'TeamOutlined',
@@ -95,6 +119,12 @@
 		name: 'TH08 - Theo dõi sức khỏe',
 		icon: 'HeartOutlined',
 		component: './TH08',
+	},
+	{
+		path: '/th09/ung-dung-kanban-ca-nhan',
+		name: 'TH09 - Kanban cá nhân',
+		icon: 'ProjectOutlined',
+		component: './TH09',
 	},
 
 	// DANH MUC HE THONG
