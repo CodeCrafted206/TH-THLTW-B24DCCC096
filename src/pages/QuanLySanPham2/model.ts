@@ -53,13 +53,9 @@ export default {
 
   effects: {
     *init(_, { put, select }) {
-      // Load localStorage or samples
+      
       let products: Product[] = JSON.parse(localStorage.getItem(STORAGE_PRODUCTS) || 'null') || sampleProducts;
-      let orders: Order[] = JSON.parse(localStorage.getItem(STORAGE_ORDERS) || 'null') || sampleOrders;
-      
-      // Sync inventory if orders completed
-      // (Logic skip for init, handled in updateOrderStatus)
-      
+      let orders: Order[] = JSON.parse(localStorage.getItem(STORAGE_ORDERS) || 'null') || sampleOrders;     
       yield put({
         type: 'save',
         payload: { products, orders },
@@ -104,17 +100,15 @@ export default {
     *createOrder({ payload }, { put, select }) {
       const products = yield select((state: any) => state.QuanLySanPham2.products);
       const { customerName, phone, address, orderItems } = payload;
-      
-      // Validate
+
       for (let item of orderItems) {
         const prod = products.find((p: Product) => p.id === item.productId);
         if (!prod || item.quantity > prod.quantity) {
-          // Error message via put or return
+        
           return;
         }
       }
       
-      // Calc total
       const totalAmount = orderItems.reduce((sum, item) => sum + item.quantity * item.price, 0);
       const newOrder: Order = {
         id: `DH${String(Date.now()).slice(-4)}`,
@@ -139,9 +133,8 @@ export default {
       const oldStatus = order.status;
       const updatedOrders = orders.map((o: Order) => o.id === id ? { ...o, status } : o);
       
-      // Inventory sync
       if (status === 'Hoàn thành' && oldStatus !== 'Hoàn thành') {
-        // Subtract stock
+        
         const updatedProducts = products.map((p: Product) => {
           const item = order.products.find(ip => ip.productId === p.id);
           if (item) return { ...p, quantity: p.quantity - item.quantity };
@@ -149,7 +142,6 @@ export default {
         });
         yield put({ type: 'save', payload: { products: updatedProducts, orders: updatedOrders } });
       } else if (status === 'Đã hủy' && oldStatus !== 'Đã hủy') {
-        // Restore stock
         const updatedProducts = products.map((p: Product) => {
           const item = order.products.find(ip => ip.productId === p.id);
           if (item) return { ...p, quantity: p.quantity + item.quantity };

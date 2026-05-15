@@ -21,8 +21,8 @@ const NhanVienDichVuTable: React.FC<Props> = ({ onEdit }) => {
     { title: 'Tên', dataIndex: 'name', sorter: (a, b) => a.name.localeCompare(b.name) },
     { title: 'Chuyên môn', dataIndex: 'specialty' },
     { title: 'Max slot/ngày', dataIndex: 'maxSlotsPerDay', sorter: true },
-    {
-      title: 'Lịch làm',
+    { 
+      title: 'Lịch làm', 
       render: (_: unknown, nv: NhanVien) => (
         <span>
           {nv.workingHours.map((wh) =>
@@ -39,9 +39,9 @@ const NhanVienDichVuTable: React.FC<Props> = ({ onEdit }) => {
           <Popconfirm
             title="Xóa NV?"
             onConfirm={async () => {
-              await deleteNhanVien(nv.id);
+            await deleteNhanVien(nv.id);
               dispatch({ type: 'QuanLyLichHen/loadData' });
-              message.success('Xóa OK');
+            message.success('Xóa OK');
             }}
           >
             <Button danger size="small">Xóa</Button>
@@ -53,9 +53,9 @@ const NhanVienDichVuTable: React.FC<Props> = ({ onEdit }) => {
 
   const dvColumns: ColumnsType<DichVu> = [
     { title: 'Tên DV', dataIndex: 'name', sorter: true },
-    {
-      title: 'Giá',
-      dataIndex: 'price',
+    { 
+      title: 'Giá', 
+      dataIndex: 'price', 
       render: (price: number) => price.toLocaleString('vi-VN') + 'đ',
       sorter: true,
     },
@@ -68,9 +68,9 @@ const NhanVienDichVuTable: React.FC<Props> = ({ onEdit }) => {
           <Popconfirm
             title="Xóa DV?"
             onConfirm={async () => {
-              await deleteDichVu(dv.id);
+            await deleteDichVu(dv.id);
               dispatch({ type: 'QuanLyLichHen/loadData' });
-              message.success('Xóa OK');
+            message.success('Xóa OK');
             }}
           >
             <Button danger size="small">Xóa</Button>
@@ -86,10 +86,10 @@ const NhanVienDichVuTable: React.FC<Props> = ({ onEdit }) => {
         <div style={{ marginBottom: 16 }}>
           <Button type="primary" onClick={() => onEdit(null, 'nv')}>Thêm nhân viên</Button>
         </div>
-        <Table
-          columns={nvColumns}
+        <Table 
+          columns={nvColumns} 
           dataSource={safeNhanVien}
-          rowKey="id"
+          rowKey="id" 
           pagination={{ pageSize: 8 }}
           scroll={{ x: 'max-content' }}
         />
@@ -98,10 +98,10 @@ const NhanVienDichVuTable: React.FC<Props> = ({ onEdit }) => {
         <div style={{ marginBottom: 16 }}>
           <Button type="primary" onClick={() => onEdit(null, 'dv')}>Thêm dịch vụ</Button>
         </div>
-        <Table
-          columns={dvColumns}
+        <Table 
+          columns={dvColumns} 
           dataSource={safeDichVu}
-          rowKey="id"
+          rowKey="id" 
           pagination={{ pageSize: 8 }}
           scroll={{ x: 'max-content' }}
         />

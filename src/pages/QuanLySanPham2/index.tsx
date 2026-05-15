@@ -40,11 +40,11 @@ const QuanLySanPham2: React.FC = () => {
     .filter((p: Product) => !productFilters.priceMax || p.price <= productFilters.priceMax)
     .filter((p: Product) => !productFilters.status || getProductStatus(p.quantity) === productFilters.status);
 
-  // Filtered orders (simplified, full filter logic)
+  
   const filteredOrders = orders
     .filter((o: Order) => o.customerName.includes(orderFilters.search) || o.id.includes(orderFilters.search))
     .filter((o: Order) => !orderFilters.status || o.status === orderFilters.status)
-    // dateRange filter skip for simplicity, add if needed
+    
 
   const categories = Array.from(new Set(products.map((p: Product) => p.category)));
 
